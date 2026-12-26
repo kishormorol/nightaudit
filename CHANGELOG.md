@@ -9,6 +9,11 @@ land and a patch is fixes and docs.
 The command is `nightaudit`; the PyPI distribution is `nightshift-cli`. See the
 note in the README for why they differ.
 
+## [Unreleased]
+
+### Changed
+- `nightaudit run` now writes `ledger.json` during pruning only when at least one expired entry was removed.
+
 ## [0.6.4] — 2026-09-16
 
 ### Added
