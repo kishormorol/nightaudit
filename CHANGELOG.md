@@ -9,6 +9,12 @@ land and a patch is fixes and docs.
 The command is `nightaudit`; the PyPI distribution is `nightshift-cli`. See the
 note in the README for why they differ.
 
+## [Unreleased]
+
+### Changed
+- `nightaudit watch` checks the end of recent logs first and reads replayed
+  events line by line to reduce startup time and memory use.
+
 ## [0.6.4] — 2026-09-16
 
 ### Added
