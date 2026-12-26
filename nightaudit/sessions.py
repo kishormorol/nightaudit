@@ -24,12 +24,34 @@ wrong, so every function here fails quiet.
 
 from __future__ import annotations
 
+import os
+import stat
+from collections.abc import Callable
+from datetime import datetime
+from pathlib import Path
+
 from nightaudit.config import state_dir
 from nightaudit.store import read_json, write_json
 
 #: Session ids kept. Only ones newer than the idle window matter, so this need
 #: only outlive a night's runs — it is not history.
 KEEP = 64
+
+
+def latest_activity(root: Path, ignore: Callable[[str], bool]) -> datetime | None:
+    """Newest regular file outside our sessions, without following directory links."""
+    newest = None
+    for directory, _, files in os.walk(root):
+        for name in files:
+            if ignore(name):
+                continue
+            try:
+                info = os.stat(os.path.join(directory, name))
+            except OSError:
+                continue
+            if stat.S_ISREG(info.st_mode) and (newest is None or info.st_mtime > newest):
+                newest = info.st_mtime
+    return datetime.fromtimestamp(newest) if newest is not None else None
 
 
 def path():

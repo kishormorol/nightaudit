@@ -136,24 +136,7 @@ class ClaudeCodeAdapter:
         if not root.is_dir():
             return None
         mine = sessions.ours()
-        newest: float | None = None
-        try:
-            for path in root.rglob("*"):
-                if path.stem in mine:
-                    continue
-                try:
-                    if not path.is_file():
-                        continue
-                    mtime = path.stat().st_mtime
-                except OSError:
-                    continue
-                if newest is None or mtime > newest:
-                    newest = mtime
-        except OSError:
-            return None
-        if newest is None:
-            return None
-        return datetime.fromtimestamp(newest)
+        return sessions.latest_activity(root, lambda name: Path(name).stem in mine)
 
     # ---- running ------------------------------------------------------
 

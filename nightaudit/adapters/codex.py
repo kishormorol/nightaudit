@@ -267,24 +267,7 @@ class CodexAdapter:
         if not root.is_dir():
             return None
         mine = sessions.ours()
-        newest: float | None = None
-        try:
-            for path in root.rglob("*"):
-                try:
-                    if not path.is_file():
-                        continue
-                    if any(sid and sid in path.name for sid in mine):
-                        continue
-                    mtime = path.stat().st_mtime
-                except OSError:
-                    continue
-                if newest is None or mtime > newest:
-                    newest = mtime
-        except OSError:
-            return None
-        if newest is None:
-            return None
-        return datetime.fromtimestamp(newest)
+        return sessions.latest_activity(root, lambda name: any(sid and sid in name for sid in mine))
 
     # ---- running ------------------------------------------------------
 

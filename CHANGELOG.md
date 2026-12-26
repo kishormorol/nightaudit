@@ -9,6 +9,11 @@ land and a patch is fixes and docs.
 The command is `nightaudit`; the PyPI distribution is `nightshift-cli`. See the
 note in the README for why they differ.
 
+## [Unreleased]
+
+### Changed
+- Idle checks read file metadata once per session file.
+
 ## [0.6.4] — 2026-09-16
 
 ### Added
