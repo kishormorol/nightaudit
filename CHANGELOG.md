@@ -9,6 +9,11 @@ land and a patch is fixes and docs.
 The command is `nightaudit`; the PyPI distribution is `nightshift-cli`. See the
 note in the README for why they differ.
 
+## [Unreleased]
+
+### Changed
+- `nightaudit digest` now loads the day's run results once and passes them to `write_digest()`.
+
 ## [0.6.4] — 2026-09-16
 
 ### Added

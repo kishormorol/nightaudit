@@ -578,8 +578,8 @@ def digest(on: str | None, to_stdout: bool) -> None:
     if to_stdout:
         click.echo(report.render_digest(cfg, day, ledger=ledger), nl=False)
         return
-    path = report.write_digest(cfg, day, ledger=ledger)
     results = report.load_results(cfg, day)
+    path = report.write_digest(cfg, day, ledger=ledger, results=results)
     click.echo(f"{path}  ({len(results)} run{'s' if len(results) != 1 else ''})")
 
 
