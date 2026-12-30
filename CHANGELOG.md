@@ -14,6 +14,7 @@ note in the README for why they differ.
 ### Changed
 - `nightaudit watch` checks the end of recent logs first and reads replayed
   events line by line to reduce startup time and memory use.
+- Digest parsing reuses the same pattern for every leading file reference.
 
 ## [0.6.4] — 2026-09-16
 

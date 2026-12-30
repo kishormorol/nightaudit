@@ -108,12 +108,9 @@ def parse_finding_line(
     # model almost always writes it as `code`, so match through the markup
     # rather than only against a bare path.
     if ref:
-        lead = re.match(
-            r"^[`*_]*" + re.escape(ref) + r"[`*_]*\s*[-–—:]*\s*",
-            body,
-        )
-        if lead:
-            body = body[lead.end() :].strip(" -–—:")
+        prefix, found, rest = body.partition(ref)
+        if found and not prefix.strip("`*_"):
+            body = re.sub(r"^[`*_]*\s*[-–—:]*\s*", "", rest).strip(" -–—:")
     if not body:
         # A finding that was *only* a file ref still deserves to be seen.
         body = ref
