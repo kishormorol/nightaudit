@@ -108,12 +108,9 @@ def parse_finding_line(
     # model almost always writes it as `code`, so match through the markup
     # rather than only against a bare path.
     if ref:
-        lead = re.match(
-            r"^[`*_]*" + re.escape(ref) + r"[`*_]*\s*[-–—:]*\s*",
-            body,
-        )
-        if lead:
-            body = body[lead.end() :].strip(" -–—:")
+        prefix, found, rest = body.partition(ref)
+        if found and not prefix.strip("`*_"):
+            body = re.sub(r"^[`*_]*\s*[-–—:]*\s*", "", rest).strip(" -–—:")
     if not body:
         # A finding that was *only* a file ref still deserves to be seen.
         body = ref
@@ -536,8 +533,11 @@ def write_digest(
     on: date,
     ledger: Ledger | None = None,
     generated_at: datetime | None = None,
+    results: list[RunResult] | None = None,
 ) -> Path:
-    text = render_digest(cfg, on, ledger=ledger, generated_at=generated_at)
+    text = render_digest(
+        cfg, on, ledger=ledger, results=results, generated_at=generated_at
+    )
     path = digest_path(cfg, on)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")

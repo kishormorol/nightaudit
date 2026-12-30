@@ -303,8 +303,8 @@ def run_once(
     get_adapter = get_adapter or adapter_registry.get
     now = now or _now()
     ledger = ledger if ledger is not None else Ledger()
-    ledger.prune(now.date())
-    ledger.save()
+    if ledger.prune(now.date()):
+        ledger.save()
     queue = queue if queue is not None else Queue()
 
     # 1. Window — skipped by --now.

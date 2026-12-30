@@ -167,13 +167,30 @@ def parse(line: str) -> dict | None:
 
 def read(path: Path) -> list[dict]:
     try:
-        text = path.read_text(encoding="utf-8", errors="replace")
+        with path.open(encoding="utf-8", errors="replace") as fh:
+            return [p for line in fh for part in line.splitlines() if (p := parse(part)) is not None]
     except OSError:
         return []
-    return [p for p in (parse(line) for line in text.splitlines()) if p is not None]
 
 
 def is_finished(path: Path) -> bool:
+    # Most logs end with a short status line. Discard the first fragment of a
+    # partial read and fall back to the full log if the last event did not fit.
+    try:
+        with path.open("rb") as fh:
+            start = max(0, fh.seek(0, os.SEEK_END) - 8192)
+            fh.seek(start)
+            lines = fh.read(8192).decode("utf-8", errors="replace").splitlines()
+    except OSError:
+        return False
+    if start:
+        lines = lines[1:]
+    for line in reversed(lines):
+        event = parse(line)
+        if event is not None:
+            return event.get("kind") == "end"
+    if not start:
+        return False
     events = read(path)
     return bool(events) and events[-1].get("kind") == "end"
 
