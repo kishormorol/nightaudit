@@ -533,8 +533,11 @@ def write_digest(
     on: date,
     ledger: Ledger | None = None,
     generated_at: datetime | None = None,
+    results: list[RunResult] | None = None,
 ) -> Path:
-    text = render_digest(cfg, on, ledger=ledger, generated_at=generated_at)
+    text = render_digest(
+        cfg, on, ledger=ledger, results=results, generated_at=generated_at
+    )
     path = digest_path(cfg, on)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
