@@ -17,6 +17,7 @@ note in the README for why they differ.
 - Digest parsing reuses the same pattern for every leading file reference.
 - Idle checks read file metadata once per session file.
 - `nightaudit digest` now loads the day's run results once and passes them to `write_digest()`.
+- `nightaudit run` now writes `ledger.json` during pruning only when at least one expired entry was removed.
 
 ## [0.6.4] — 2026-09-16
 
