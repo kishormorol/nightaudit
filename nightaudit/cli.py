@@ -527,7 +527,7 @@ def watch(history: int) -> None:
     # written — an interrupted run leaves one behind forever, and following
     # that would wedge the watcher instead of showing the next real run.
     for path in events.recent_logs(limit=200):
-        if events.is_finished(path) or events.is_stale(path):
+        if path in seen or events.is_stale(path) or events.is_finished(path):
             seen.add(path)
 
     try:
@@ -542,7 +542,7 @@ def watch(history: int) -> None:
                 # interrupted while we are watching leaves an `end`-less log,
                 # and following it would park the watcher for the whole stale
                 # window with real runs going unrendered behind it.
-                if not events.is_finished(path) and events.is_stale(path):
+                if events.is_stale(path) and not events.is_finished(path):
                     continue
                 for payload in events.follow(path):
                     _render_log_event(payload)

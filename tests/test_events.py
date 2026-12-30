@@ -119,10 +119,11 @@ def test_a_handle_that_dies_mid_run_does_not_raise():
 
 def test_a_torn_line_is_skipped_not_fatal():
     path = write_run()
-    with path.open("a") as fh:
-        fh.write('{"kind": "text", "te')  # killed mid-append
+    with path.open("a", encoding="utf-8") as fh:
+        fh.write('{"kind": "text", "te' + "অ" * 4096)  # killed mid-append
 
     assert [e["kind"] for e in events.read(path)] == ["meta", "text", "end"]
+    assert events.is_finished(path)
 
 
 def test_is_finished_distinguishes_a_killed_run():
